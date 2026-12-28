@@ -1,4 +1,4 @@
-name: Build Jewel Downloader APK
+name: Build Hello Downloader APK
 
 on:
   push:
@@ -11,8 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -26,11 +27,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build Debug APK
         run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Upload Hello Downloader APK
         uses: actions/upload-artifact@v4
         with:
-          name: Jewel-Video-Downloader-APK
+          name: Hello-Downloader-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
